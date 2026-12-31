@@ -1,5 +1,8 @@
 # 蓝牙助手（Bluetooth Assistant）
 
+[![CI](https://github.com/NongMa/BluetoothAssistant/actions/workflows/ci.yml/badge.svg)](https://github.com/NongMa/BluetoothAssistant/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/NongMa/BluetoothAssistant)](https://github.com/NongMa/BluetoothAssistant/releases/latest)
+
 原生 Android 应用（Kotlin + Jetpack Compose），面向经典蓝牙 SPP 串口调试与 BLE GATT 设备调试。采用 **MiuiX 玻璃拟态（Glass）组件库** 构建 UI，界面风格参考小米 HyperOS 的毛玻璃质感。
 
 ## 功能
@@ -43,6 +46,24 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 ```
 
 > 若工程位于含非 ASCII 字符（如中文用户名）的路径下，已在 `gradle.properties` 中启用 `android.overridePathCheck=true` 以兼容 AGP。
+
+## CI 与发布
+
+GitHub Actions 工作流（`.github/workflows/ci.yml`）在推送到 `main`、PR 或推送 `v*` tag 时自动运行：
+
+- 安装 JDK 17 与 Android SDK Platform `android-37.2`（build-tools `37.0.0`）
+- 执行 `./gradlew assembleDebug testDebugUnitTest`
+- 上传 `app-debug.apk` 作为构建工件（保留 7 天）
+- **推送 `v*` tag 时**：自动构建并创建/更新 GitHub Release，上传 APK，附带自动生成的变更日志
+
+发布新版本只需打 tag 并推送：
+
+```powershell
+git tag -a v1.2.0 -m "v1.2.0"
+git push origin v1.2.0
+```
+
+> 含 `-rc` 或 `-beta` 的 tag（如 `v1.2.0-rc1`）会自动标记为预发布（Pre-release）。
 
 ## 权限说明
 

@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">蓝牙助手</string>
+    <string name="channel_connection">蓝牙连接</string>
+    <string name="channel_connection_desc">保持蓝牙连接与设备通信</string>
+    <string name="notification_connecting">正在连接 %1$s</string>
+    <string name="notification_connected">已连接 %1$s</string>
+    <string name="notification_disconnect">断开连接</string>
+</resources>
